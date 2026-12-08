@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{template "head"}}
+<title>Update {{.Number}} · {{.Business}}</title>
+</head>
+<body class="trk drv">
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> {{.Business}}</span>
+    <span class="sp"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <p class="lr">Driver update · <strong>{{.Number}}</strong></p>
+    <p class="route">{{.Route}}{{if .Vehicle}} · {{.Vehicle}}{{end}}</p>
+    <p class="basis">Now: <strong>{{.Current}}</strong> since {{.LastAt}}</p>
+    {{if .Done}}<p class="flash ok" role="status">{{.Done}}</p>{{end}}
+    {{if .Error}}<p class="flash bad" role="alert">{{.Error}}</p>{{end}}
+    {{if .Closed}}
+      <p class="headline">{{.Closed}}</p>
+    {{else}}
+    <form method="post" action="/u/{{.Token}}" class="drvform">
+      <div class="field">
+        <label for="place">Where are you? <span class="hint">town, hub or landmark — the customer sees it</span></label>
+        <input type="text" id="place" name="place" maxlength="200" value="{{.Form.Place}}" autocomplete="off">
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="km">Km left <span class="hint">optional</span></label>
+          <input type="number" id="km" name="km" min="0" max="10000" inputmode="numeric" value="{{.Form.Km}}">
+        </div>
+        <div class="field">
+          <label for="eta">Expected delivery <span class="hint">optional</span></label>
+          <input type="date" id="eta" name="eta" min="{{.Today}}" value="{{.Form.ETA}}">
+        </div>
+      </div>
+      <div class="field">
+        <label for="note">Note <span class="hint">needed for "On hold" — the customer sees it</span></label>
+        <input type="text" id="note" name="note" maxlength="200" value="{{.Form.Note}}" autocomplete="off">
+      </div>
+      <p class="tap-hint">Tap the new status to save:</p>
+      <div class="tapgrid">
+        {{range .Options}}<button type="submit" name="status" value="{{.Code}}" class="tap{{if .Alert}} alert{{end}}">{{.Label}}</button>{{end}}
+      </div>
+    </form>
+    {{end}}
+  </section>
+</main>
+{{template "foot"}}
+</body>
+</html>

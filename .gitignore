@@ -1,0 +1,19 @@
+# the built binary
+/branded-consignment-tracking-link
+/branded-consignment-tracking-link.exe
+
+# the consignment book — customers' names and phone numbers, never commit it
+*-data.json
+*-data.json.tmp-*
+consignments.csv
+
+# scratch space for local test runs
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+node_modules/

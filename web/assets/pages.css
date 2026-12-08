@@ -1,0 +1,81 @@
+/* Public tracking, driver update and printed consignment note pages.
+   Built from the shared kit's tokens; the brand colour comes from /brand.css. */
+
+.trk main.wrap { max-width: 640px; padding-top: 18px; padding-bottom: 32px; }
+.trk .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 20px; margin: 0 0 16px; }
+.trk .card h2 { font-size: 1.05rem; margin: 0 0 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tagline { color: var(--ink-3); font-size: .9rem; margin: 0 0 12px; }
+
+.lr { margin: 0; font-size: .85rem; color: var(--ink-3); }
+.lr strong { font-family: var(--mono); color: var(--ink-2); }
+.route { margin: 4px 0 0; font-size: 1.05rem; font-weight: 600; }
+.headline { margin: 14px 0 4px; font-size: 1.6rem; line-height: 1.2; }
+.status-card { border-top: 5px solid var(--tool) !important; }
+.is-cancelled .headline { color: var(--bad); font-size: 1.2rem; }
+.eta { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.eta.late { color: var(--warn); }
+.basis { margin: 2px 0 0; font-size: .8rem; color: var(--ink-3); }
+
+.steps-bar { list-style: none; padding: 0; margin: 20px 0 6px; display: grid; grid-template-columns: repeat(5, 1fr); }
+.steps-bar li { position: relative; text-align: center; font-size: .72rem; color: var(--ink-3); }
+.steps-bar li::before { content: ""; position: absolute; top: 7px; left: -50%; width: 100%; height: 3px; background: var(--line-2); z-index: 0; }
+.steps-bar li:first-child::before { display: none; }
+.steps-bar li.done::before, .steps-bar li.current::before { background: var(--tool); }
+.steps-bar .pip { position: relative; z-index: 1; display: block; width: 17px; height: 17px; margin: 0 auto 6px;
+  border-radius: 50%; background: var(--surface); border: 3px solid var(--line-2); }
+.steps-bar li.done .pip { background: var(--tool); border-color: var(--tool); }
+.steps-bar li.current .pip { border-color: var(--tool); box-shadow: 0 0 0 4px color-mix(in srgb, var(--tool) 22%, transparent); }
+.steps-bar li.current .lbl { color: var(--ink); font-weight: 700; }
+
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 16px; margin: 18px 0 0; }
+.facts div { margin: 0; }
+.facts dt { font-size: .72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.facts dd { margin: 0; font-weight: 600; }
+.contact { margin-top: 18px; }
+.trk .btn.primary { background: var(--tool); color: var(--tool-ink, #fff); border-color: var(--tool); }
+
+.timeline { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 2px solid var(--line-2); }
+.timeline li { position: relative; padding: 0 0 16px 4px; display: flex; flex-direction: column; }
+.timeline li::before { content: ""; position: absolute; left: -25px; top: 5px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--tool); border: 2px solid var(--surface); }
+.timeline li:not(:first-child)::before { background: var(--line-2); }
+.timeline li.alert::before { background: var(--warn); }
+.timeline .when { font-size: .78rem; color: var(--ink-3); }
+.timeline .note-line { font-size: .9rem; color: var(--ink-2); }
+.timeline li.alert .what strong { color: var(--warn); }
+.fine { font-size: .78rem; color: var(--ink-3); margin: 6px 0 0; }
+
+/* driver page */
+.flash { border-radius: 8px; padding: 10px 14px; margin: 14px 0 0; font-weight: 600; border: 1px solid var(--line); }
+.flash.ok { color: var(--ok); border-left: 4px solid var(--ok); }
+.flash.bad { color: var(--bad); border-left: 4px solid var(--bad); }
+.drvform { margin-top: 16px; }
+.drvform input[type=date] { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line-2);
+  border-radius: 8px; background: var(--surface); color: var(--ink); }
+.tap-hint { margin: 16px 0 8px; font-weight: 600; }
+.tapgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.tap { font: inherit; font-weight: 700; font-size: 1.02rem; min-height: 56px; border-radius: 10px; cursor: pointer;
+  border: 0; background: var(--tool); color: var(--tool-ink, #fff); padding: 10px; }
+.tap.alert { background: var(--surface-2); color: var(--warn); border: 2px solid var(--warn); }
+.tap:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* printed consignment note */
+.prt main.wrap { padding-top: 18px; }
+.cnote { background: #fff; color: #111; border: 1px solid #999; padding: 22px; font-size: .9rem; }
+.cnote header { display: flex; justify-content: space-between; gap: 20px; border-bottom: 2px solid #111; padding-bottom: 10px; }
+.cnote h1 { margin: 0; font-size: 1.4rem; }
+.cnote header p { margin: 2px 0; }
+.cnote .ref { text-align: right; }
+.cnote .ref .t { font-weight: 700; text-transform: uppercase; font-size: .8rem; letter-spacing: .05em; }
+.cnote .ref .no { font-family: var(--mono); font-size: 1.15rem; font-weight: 700; }
+.cnote .void { color: #b91c1c; font-weight: 700; }
+.cnote .grid { width: 100%; border-collapse: collapse; margin: 14px 0; }
+.cnote .grid th, .cnote .grid td { border: 1px solid #999; padding: 6px 8px; text-align: left; vertical-align: top; }
+.cnote .grid th { width: 18%; background: #f2f2f2; font-weight: 600; font-size: .8rem; }
+.cnote .trackline { font-family: var(--mono); font-size: .8rem; }
+.cnote .sigs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+.cnote .sigs div { border-top: 1px solid #111; padding-top: 4px; font-size: .78rem; }
+.cnote .fine { color: #555; }
+@media print { .noprint, .topbar, .foot { display: none !important; } body { background: #fff; } .cnote { border: 0; padding: 0; } }

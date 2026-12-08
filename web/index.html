@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Branded Consignment Tracking Link · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Consignment Tracking Link <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your consignment book is stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Logistics · India and the Philippines</p>
+    <h1>Book the LR, send the customer a tracking link, let the driver update it with one tap</h1>
+    <p class="lede">Every consignment note gets its own page under your name. The driver taps a status or replies on WhatsApp; the customer sees the timeline and the expected date instead of calling the office.</p>
+    <div class="who">
+      <span class="pill">Small transporters, 3PLs, household movers</span>
+      <span class="pill reg">GTA consignment note (IN) · BIR delivery receipt reference (PH)</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <p class="banner" id="public-banner" hidden>Customers can only open their links once you set the <strong>public address</strong> in Settings and start the tool with <code>-public-addr</code>. Until then, links are previews on this computer.</p>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="board" aria-pressed="true">Board</button>
+    <button type="button" data-tab="book" aria-pressed="false">Book an LR</button>
+    <button type="button" data-tab="detail" aria-pressed="false">Consignment</button>
+    <button type="button" data-tab="inbox" aria-pressed="false">WhatsApp replies</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── board ───────── -->
+  <section class="card panel" id="panel-board">
+    <h2>Every consignment, the ones that need a call first</h2>
+    <div class="counts" id="counts"></div>
+    <div class="tablewrap">
+      <table class="breakdown board" id="board">
+        <thead><tr><th>LR</th><th>Status</th><th>Route</th><th>Consignee</th><th>Expected</th><th>Last update</th><th>Look at</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="board-empty" hidden>No consignments yet. Book the first one under <strong>Book an LR</strong>.</p>
+    <div class="btnrow"><a class="btn ghost" href="/api/consignments.csv" download>Download all as CSV</a></div>
+  </section>
+
+  <!-- ───────── book / edit ───────── -->
+  <section class="card panel" id="panel-book" hidden>
+    <h2 id="book-title">Book a consignment</h2>
+    <p class="hint">The fields an Indian GTA consignment note carries: consignor and consignee, the goods carriage's registration number, the goods, origin and destination, and who pays GST on the freight. Leave the LR number empty to take the next one in your series.</p>
+    <form id="book-form" autocomplete="off">
+      <div class="row3">
+        <div class="field"><label for="f-number">LR number <span class="hint">empty = next in series</span></label><input type="text" id="f-number" data-k="number" maxlength="40"></div>
+        <div class="field"><label for="f-origin">From *</label><input type="text" id="f-origin" data-k="origin" required maxlength="200"></div>
+        <div class="field"><label for="f-destination">To *</label><input type="text" id="f-destination" data-k="destination" required maxlength="200"></div>
+      </div>
+      <fieldset><legend>Consignor (sender)</legend>
+        <div class="row4">
+          <div class="field"><label for="f-cr-name">Name *</label><input type="text" id="f-cr-name" data-k="consignor.name" required maxlength="200"></div>
+          <div class="field"><label for="f-cr-city">City</label><input type="text" id="f-cr-city" data-k="consignor.city" maxlength="200"></div>
+          <div class="field"><label for="f-cr-phone">Phone</label><input type="tel" id="f-cr-phone" data-k="consignor.phone" maxlength="20"></div>
+          <div class="field"><label for="f-cr-tax">GSTIN / TIN</label><input type="text" id="f-cr-tax" data-k="consignor.taxId" maxlength="20"></div>
+        </div>
+      </fieldset>
+      <fieldset><legend>Consignee (receiver) — gets the tracking link</legend>
+        <div class="row4">
+          <div class="field"><label for="f-ce-name">Name *</label><input type="text" id="f-ce-name" data-k="consignee.name" required maxlength="200"></div>
+          <div class="field"><label for="f-ce-city">City</label><input type="text" id="f-ce-city" data-k="consignee.city" maxlength="200"></div>
+          <div class="field"><label for="f-ce-phone">WhatsApp / phone</label><input type="tel" id="f-ce-phone" data-k="consignee.phone" maxlength="20"></div>
+          <div class="field"><label for="f-ce-tax">GSTIN / TIN</label><input type="text" id="f-ce-tax" data-k="consignee.taxId" maxlength="20"></div>
+        </div>
+      </fieldset>
+      <fieldset><legend>Vehicle and driver</legend>
+        <div class="row3">
+          <div class="field"><label for="f-vehicle">Vehicle registration no.</label><input type="text" id="f-vehicle" data-k="vehicle" maxlength="20"></div>
+          <div class="field"><label for="f-driver">Driver name</label><input type="text" id="f-driver" data-k="driverName" maxlength="80"></div>
+          <div class="field"><label for="f-driver-phone">Driver WhatsApp</label><input type="tel" id="f-driver-phone" data-k="driverPhone" maxlength="20"></div>
+        </div>
+      </fieldset>
+      <fieldset><legend>Goods</legend>
+        <div class="row3">
+          <div class="field"><label for="f-goods">Description *</label><input type="text" id="f-goods" data-k="goods" required maxlength="200"></div>
+          <div class="field"><label for="f-packages">Packages</label><input type="number" id="f-packages" data-k="packages" data-num min="0" step="1"></div>
+          <div class="field"><label for="f-weight">Weight (kg)</label><input type="number" id="f-weight" data-k="weightKg" data-num min="0" step="1"></div>
+        </div>
+      </fieldset>
+      <fieldset><legend>Tax references and promise</legend>
+        <div class="row3">
+          <div class="field"><label for="f-taxpayer">GST on freight paid by <span class="hint">India</span></label>
+            <select id="f-taxpayer" data-k="taxPayer"><option value="">—</option><option value="consignor">Consignor</option><option value="consignee">Consignee</option><option value="gta">GTA (us)</option></select></div>
+          <div class="field"><label for="f-ewb">E-way bill no. <span class="hint">India</span></label><input type="text" id="f-ewb" data-k="eWayBill" maxlength="20"></div>
+          <div class="field"><label for="f-dr">BIR delivery receipt no. <span class="hint">Philippines</span></label><input type="text" id="f-dr" data-k="drNumber" maxlength="40"></div>
+        </div>
+        <div class="row3">
+          <div class="field"><label for="f-invoice">Invoice / order ref.</label><input type="text" id="f-invoice" data-k="invoiceRef" maxlength="60"></div>
+          <div class="field"><label for="f-distance">Route distance (km) <span class="hint">for the ETA</span></label><input type="number" id="f-distance" data-k="distanceKm" data-num min="0" step="1"></div>
+          <div class="field"><label for="f-promised">Promised delivery by</label><div class="inp"><input type="date" id="f-promised" data-k="promisedBy"></div></div>
+        </div>
+      </fieldset>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="book-submit">Book and make the links</button>
+        <button class="btn ghost" type="button" id="book-reset">Clear</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── consignment detail ───────── -->
+  <section class="card panel" id="panel-detail" hidden>
+    <div class="field pick"><label for="pick">Consignment</label><select id="pick"></select></div>
+    <div id="detail"></div>
+  </section>
+
+  <!-- ───────── WhatsApp inbox ───────── -->
+  <section class="card panel" id="panel-inbox" hidden>
+    <h2>Paste the drivers' WhatsApp replies</h2>
+    <p class="hint">Copy messages from WhatsApp (or paste an exported chat) and every line that is an update is applied with the time it was sent. Chat that is not an update is skipped; a line that cannot be applied says why. The same message pasted twice is recorded once.</p>
+    <div class="cols inbox-cols">
+      <div>
+        <div class="field"><label for="replies">Replies</label><textarea id="replies" rows="10" spellcheck="false" placeholder="[2:32 pm, 08/12/2026] Ravi: 42 2 Nashik 240km&#10;42 hub Bhiwandi eta 12/12&#10;42 6 Kasara ghat - landslide"></textarea></div>
+        <div class="btnrow"><button class="btn primary" type="button" id="apply-replies">Apply replies</button></div>
+      </div>
+      <div class="codes">
+        <h3>What a driver can send</h3>
+        <p><code>&lt;LR&gt; &lt;code&gt; &lt;place&gt;</code> — the LR can be its running number.</p>
+        <ol id="code-list"></ol>
+        <p>Add <code>eta 12/12</code>, <code>eta tomorrow</code>, <code>eta +2</code> or <code>240km</code> anywhere. For a hold, <code>place - reason</code>.</p>
+      </div>
+    </div>
+    <div class="tablewrap"><table class="breakdown" id="reply-results" hidden><thead><tr><th>Line</th><th>Result</th><th>LR</th><th>Message</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Your brand and your numbers</h2>
+    <form id="settings-form" autocomplete="off">
+      <div class="row3">
+        <div class="field"><label for="s-name">Business name *</label><input type="text" id="s-name" data-s="businessName" maxlength="80" required></div>
+        <div class="field"><label for="s-tagline">Tagline</label><input type="text" id="s-tagline" data-s="tagline" maxlength="120"></div>
+        <div class="field"><label for="s-accent">Brand colour</label><input type="color" id="s-accent" data-s="accent"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="s-phone">Office phone <span class="hint">on every tracking page</span></label><input type="tel" id="s-phone" data-s="phone" maxlength="20"></div>
+        <div class="field"><label for="s-wa">Office WhatsApp</label><input type="tel" id="s-wa" data-s="whatsApp" maxlength="20"></div>
+        <div class="field"><label for="s-market">Market</label><select id="s-market" data-s="market"><option value="IN">India</option><option value="PH">Philippines</option></select></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="s-prefix">LR prefix</label><input type="text" id="s-prefix" data-s="prefix" maxlength="12"></div>
+        <div class="field"><label for="s-series">Number restarts</label><select id="s-series" data-s="series"><option value="fy">Every 1 April (financial year)</option><option value="year">Every 1 January</option><option value="none">Never</option></select></div>
+        <div class="field"><label for="s-base">Public address <span class="hint">where customers reach -public-addr</span></label><input type="url" id="s-base" data-s="publicBase" placeholder="https://track.example.in"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="s-km">Km a truck covers a day <span class="hint">your fleet's figure — used for ETAs</span></label><input type="number" id="s-km" data-s="kmPerDay" data-num min="1" max="2000"></div>
+        <div class="field"><label for="s-stale">Flag a moving truck after (hours without update)</label><input type="number" id="s-stale" data-s="staleHours" data-num min="1" max="720"></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save settings</button></div>
+    </form>
+    <h3 class="sub">LR number series</h3>
+    <p class="hint">A consignment note is serially numbered. Cancelled LRs keep their number; a missing number means the data file was edited by hand.</p>
+    <div class="tablewrap"><table class="breakdown" id="series"><thead><tr><th>Series</th><th class="num">Count</th><th>Range</th><th>Missing</th><th>Cancelled</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>The tool sends nothing anywhere. WhatsApp links open on your own phone.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

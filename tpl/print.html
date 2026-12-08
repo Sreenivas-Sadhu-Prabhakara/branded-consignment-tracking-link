@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{template "head"}}
+<title>{{.C.Number}} · Consignment note</title>
+</head>
+<body class="prt">
+<main class="wrap">
+  <div class="noprint btnrow"><button class="btn primary" type="button" data-print>Print</button> <a class="btn ghost" href="/">Back</a></div>
+  <article class="cnote">
+    <header>
+      <div><h1>{{.Settings.BusinessName}}</h1>{{if .Settings.Tagline}}<p>{{.Settings.Tagline}}</p>{{end}}{{if .Settings.Phone}}<p>Phone {{.Settings.Phone}}</p>{{end}}</div>
+      <div class="ref"><p class="t">{{if .India}}Consignment note (LR){{else}}Waybill / consignment note{{end}}</p><p class="no">{{.C.Number}}</p><p>{{.BookedOn}}</p>{{if .C.Cancelled}}<p class="void">CANCELLED — {{.C.CancelReason}}</p>{{end}}</div>
+    </header>
+    <table class="grid">
+      <tr><th>Consignor</th><td>{{.C.Consignor.Name}}<br>{{.C.Consignor.City}}{{if .C.Consignor.TaxID}}<br>{{if .India}}GSTIN{{else}}TIN{{end}} {{.C.Consignor.TaxID}}{{end}}</td>
+          <th>Consignee</th><td>{{.C.Consignee.Name}}<br>{{.C.Consignee.City}}{{if .C.Consignee.TaxID}}<br>{{if .India}}GSTIN{{else}}TIN{{end}} {{.C.Consignee.TaxID}}{{end}}</td></tr>
+      <tr><th>From</th><td>{{.C.Origin}}</td><th>To</th><td>{{.C.Destination}}</td></tr>
+      <tr><th>Vehicle no.</th><td>{{.C.Vehicle}}</td><th>Driver</th><td>{{.C.DriverName}}</td></tr>
+      <tr><th>Goods</th><td colspan="3">{{.C.Goods}}</td></tr>
+      <tr><th>Packages</th><td>{{.C.Packages}}</td><th>Weight (kg)</th><td>{{.C.WeightKg}}</td></tr>
+      {{if .India}}<tr><th>GST on freight payable by</th><td>{{.TaxPayer}}</td><th>E-way bill no.</th><td>{{.C.EWayBill}}</td></tr>
+      {{else}}<tr><th>BIR delivery receipt no.</th><td>{{.C.DRNumber}}</td><th></th><td></td></tr>{{end}}
+      <tr><th>Invoice ref.</th><td>{{.C.InvoiceRef}}</td><th>Promised by</th><td>{{.C.PromisedBy}}</td></tr>
+    </table>
+    {{if .Settings.PublicBase}}<p class="trackline">Track this consignment: {{.TrackingURL}}</p>{{end}}
+    <div class="sigs"><div>Consignor's signature</div><div>Received in good condition — consignee</div><div>For {{.Settings.BusinessName}}</div></div>
+    <p class="fine">Prepared with an Open MSME tool from the transporter's own records. Not a tax invoice.</p>
+  </article>
+</main>
+<script src="/assets/print.js"></script>
+<script src="/assets/ui.js"></script>
+</body>
+</html>

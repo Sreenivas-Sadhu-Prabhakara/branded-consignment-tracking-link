@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{template "head"}}
+<title>Track {{.Number}} · {{.Business}}</title>
+</head>
+<body class="trk">
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> {{.Business}}</span>
+    <span class="sp"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+<main class="wrap">
+  {{if .Tagline}}<p class="tagline">{{.Tagline}}</p>{{end}}
+  <section class="card status-card{{if .Cancelled}} is-cancelled{{end}}" aria-labelledby="headline">
+    <p class="lr">Consignment <strong>{{.Number}}</strong></p>
+    <p class="route"><span>{{.Origin}}</span> <span aria-hidden="true">→</span><span class="sr">to</span> <span>{{.Destination}}</span></p>
+    <h1 id="headline" class="headline">{{.Headline}}</h1>
+    {{if .ETAText}}<p class="eta{{if .ETA.Overdue}} late{{end}}">{{.ETAText}}</p>{{end}}
+    {{if .ETA.Basis}}{{if .ETA.Date}}<p class="basis">{{.ETA.Basis}}</p>{{end}}{{end}}
+    {{if .Steps}}
+    <ol class="steps-bar" aria-label="Progress">
+      {{range .Steps}}<li class="{{.State}}"{{if eq .State "current"}} aria-current="step"{{end}}><span class="pip" aria-hidden="true"></span><span class="lbl">{{.Label}}</span></li>{{end}}
+    </ol>
+    {{end}}
+    <dl class="facts">
+      <div><dt>For</dt><dd>{{.Consignee}}</dd></div>
+      <div><dt>Booked</dt><dd>{{.BookedOn}}</dd></div>
+      {{if .Packages}}<div><dt>Packages</dt><dd>{{.Packages}}</dd></div>{{end}}
+      <div><dt>Last update</dt><dd>{{.UpdatedAt}}</dd></div>
+    </dl>
+    {{if or .TelURL .WhatsAppURL}}
+    <div class="btnrow contact">
+      {{if .TelURL}}<a class="btn primary" href="{{.TelURL}}">Call {{.Business}}</a>{{end}}
+      {{if .WhatsAppURL}}<a class="btn ghost" href="{{.WhatsAppURL}}" rel="noopener">Message on WhatsApp</a>{{end}}
+    </div>
+    {{end}}
+  </section>
+
+  <section class="card" aria-labelledby="tl">
+    <h2 id="tl">Journey</h2>
+    <ol class="timeline">
+      {{range .Events}}
+      <li{{if .Alert}} class="alert"{{end}}>
+        <span class="when">{{.When}}</span>
+        <span class="what"><strong>{{.Label}}</strong>{{if .Place}} · {{.Place}}{{end}}</span>
+        {{if .Note}}<span class="note-line">{{.Note}}</span>{{end}}
+      </li>
+      {{end}}
+    </ol>
+    <p class="fine">Times are local. This page shows what {{.Business}} has recorded; for anything else, contact them directly.</p>
+  </section>
+</main>
+{{template "foot"}}
+</body>
+</html>

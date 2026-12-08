@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Branded Consignment Tracking Link · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for small transporters in India and the Philippines: book a serially numbered consignment note, send the customer a tracking link under your own brand, and let the driver update it with one tap or a WhatsApp reply.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Consignment Tracking Link <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Logistics · India and the Philippines</p>
+    <h1>A "track your shipment" page for every LR, under the small transporter's own name</h1>
+    <p class="lede">Customers of small transporters call the office all day asking where the truck is, because there is nowhere else to look. This tool gives every consignment note its own tracking link, branded with the transporter's name and colour. The driver updates it with one tap or a two-word WhatsApp reply, and the customer sees a clean timeline with an expected delivery date.</p>
+    <div class="who">
+      <span class="pill">Small transporters, 3PLs and household movers</span>
+      <span class="pill reg">GTA consignment note (IN) · BIR delivery receipt reference (PH)</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p><strong>It books the consignment note.</strong> Each booking gets the next serial LR number in your series, for example <code>LR/2026-27/0042</code>. The series restarts on 1 April (India's financial year), on 1 January, or never, whichever you choose. If you still use a pre-printed LR book you can type that number in instead. The form asks for the particulars a GTA consignment note carries: consignor and consignee, the vehicle's registration number, the goods, packages and weight, origin and destination, and who pays GST on the freight. It also has fields for the e-way bill number in India and the BIR delivery receipt number in the Philippines. A printable consignment note comes out of the same record.</p>
+
+    <p><strong>It makes two links per consignment.</strong> The <em>tracking link</em> goes to the customer. It shows the status, a five-step progress bar, the expected date and the journey so far. It never shows phone numbers, GSTINs, e-way bills, invoice references or the driver's details, and it shortens the consignee's name to "Ramesh K. P.". The <em>update link</em> goes to the driver. It opens a page with big buttons for the statuses that can come next. Each link is 120 random bits, so it cannot be guessed. If a link reaches the wrong person you can replace it, and the old one stops working.</p>
+
+    <p><strong>It reads WhatsApp replies.</strong> A driver on a weak signal can reply instead of opening a page, for example <code>42 2 Nashik 240km</code>. That means LR 42, code 2 (in transit), at Nashik, 240 km to go. To apply replies, copy them from WhatsApp, or paste a whole exported chat, into the inbox. Each update is applied with the time the message was sent. Chat that is not an update is skipped, a line that cannot be applied says why, and the same message pasted twice is recorded once.</p>
+
+    <p><strong>It works out the expected date, and says how.</strong> The customer sees the basis for the date, not just the date, because a date the driver gave and a date worked out from the distance deserve different trust.</p>
+
+    <p><strong>It tells the office who to chase.</strong> The board puts first any consignment that is past its expected date, later than promised, on hold, or on the road with no update for longer than you allow (24 hours by default).</p>
+
+    <h2>Worked example</h2>
+    <p>Shivam Roadlines books Surat to Pune, 420 km, for Ramesh Kumar Patil and gets <code>LR/2026-27/0001</code>. They tap <em>Send link to customer on WhatsApp</em>. WhatsApp opens on their own phone with this message already typed, and they press send:</p>
+    <pre>Hello Ramesh, your consignment LR/2026-27/0001 from Surat to Pune is booked
+with Shivam Roadlines. Track it here: https://track.example.in/t/uduyb3ykalrd63dbzep33lpc</pre>
+    <p>The driver is sent the update link and the reply codes. Over the day, his replies are pasted into the inbox:</p>
+    <pre>08/12/26, 11:00 - Ravi: 1 1 Surat godown          → Picked up · Surat godown
+08/12/26, 15:40 - Ravi: 1 2 Vapi 240km            → In transit · Vapi, 240 km left
+08/12/26, 21:10 - Ravi: 1 6 Kasara ghat - landslide → On hold · Kasara ghat · "landslide"
+09/12/26, 06:30 - Ravi: 1 2 Igatpuri eta 9/12     → In transit · Igatpuri, expected 9 Dec</pre>
+    <p>After the second reply the customer's page reads <em>"In transit · Vapi — Expected Tue 8 Dec — worked out from 240 km left on 8 Dec at about 300 km a day."</em> During the hold it reads <em>"On hold: landslide"</em>, with the hold shown in amber on the timeline. After the last reply the expected date is the one the driver gave. Ramesh does not need to call.</p>
+
+    <h2>The rules it implements</h2>
+    <table class="breakdown">
+      <thead><tr><th>Rule or document</th><th>What the tool does with it</th></tr></thead>
+      <tbody>
+        <tr><td><strong>GTA consignment note</strong> (India, GST). A goods transport agency is the transporter that issues a consignment note for goods it carries by road. GST on GTA services is set by Notification No. 11/2017-Central Tax (Rate), with reverse charge under Notification No. 13/2017-Central Tax (Rate), both amended since. <em>Check the current notification text.</em></td>
+            <td>Serially numbered notes. Consignor, consignee, vehicle registration, goods, origin, destination, and who pays tax on the freight (consignor, consignee or GTA), with a warning when the vehicle or the tax payer is missing. Prints the note.</td></tr>
+        <tr><td><strong>E-way bill</strong> (India). Rule 138 of the Central Goods and Services Tax Rules, 2017.</td>
+            <td>Records the number against the LR and warns if it is not 12 digits. It does not generate, validate or extend an e-way bill, and does not connect to the portal.</td></tr>
+        <tr><td><strong>BIR delivery receipt</strong> (Philippines). Under the Ease of Paying Taxes Act (Republic Act No. 11976) the invoice is the primary document, and a delivery receipt is supplementary. <em>Check current BIR rules.</em></td>
+            <td>Records your BIR-registered delivery receipt number as a reference on the waybill. It does not issue receipts or invoices.</td></tr>
+        <tr><td><strong>Personal data.</strong> India's Digital Personal Data Protection Act, 2023, and the Philippines' Data Privacy Act of 2012 (Republic Act No. 10173).</td>
+            <td>The public page shows only what the customer needs. Links are unguessable and can be replaced. The book stays in one owner-only file on your machine. This is good practice, not a claim that you comply.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>How the expected date is worked out</h2>
+    <ol class="steps">
+      <li>A delivery date sent with the latest update that carried one. "eta 12/12" is read day-first in India and month-first in the Philippines, the way phones in each country write dates.</li>
+      <li>Otherwise, the kilometres left in the latest update that gave them, at your trucks' daily distance: 300 km a day by default, which you should change to your own fleet's figure. 240 km arrives the same day, 700 km on the third day.</li>
+      <li>Otherwise, the date promised at booking.</li>
+      <li>Otherwise, the route distance counted from pickup, at the same daily distance.</li>
+    </ol>
+    <p>A newer update always beats an older one, so a fresh "650 km" replaces yesterday's promised date. Dates are on the Indian or Philippine clock, not the server's.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre>go build -o branded-consignment-tracking-link .
+
+# office only (booking, board, inbox, settings) on this computer
+./branded-consignment-tracking-link -addr 127.0.0.1:8080
+
+# and the customer/driver pages on a second port
+./branded-consignment-tracking-link -addr 127.0.0.1:8080 -public-addr 0.0.0.0:8081 -data ~/lr-book.json
+
+go test ./...</pre>
+    <p>The two ports are separate on purpose. The <strong>office</strong> port serves booking, editing and settings, and should stay on loopback. The <strong>public</strong> port serves only <code>/t/…</code> tracking pages, <code>/u/…</code> driver pages and the stylesheet; every other path is a 404. Before customers can open their links, the public port has to be reachable from the internet, for example on a small server or behind a reverse proxy with HTTPS. Then put that address under <em>Settings → Public address</em>.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file, written atomically with owner-only permissions. It holds the settings and every consignment with its timeline. Consignments are never deleted: a wrong one is cancelled with a reason and keeps its number, so the series has no holes. The settings page lists each series with any missing or cancelled numbers.</p>
+    <p>The tool makes <strong>no outbound network call</strong>. A WhatsApp button is a <code>wa.me</code> click-to-chat link: it opens WhatsApp on your phone with the text typed, and you press send.</p>
+
+    <h2>Scope and accuracy</h2>
+    <div class="note">
+      <p><strong>What it does not do.</strong> It does not track GPS. Positions are what the driver or office reports. It is not connected to the WhatsApp Business API, so replies are pasted in rather than received automatically. It does not file or check e-way bills, GST returns or BIR receipts, and does not price freight. It does not prove delivery: "Received by" is what the driver typed, not a signature or OTP.</p>
+      <p>The 300 km a day figure is this tool's planning default, not a regulatory number. Tax notifications are amended often: confirm the current GTA rate and reverse-charge position, e-way bill rules and BIR receipt requirements with your tax adviser before you rely on any document this tool prints.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a> · <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/branded-consignment-tracking-link">Source</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
