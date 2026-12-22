@@ -50,10 +50,10 @@
 
     <h2>Worked example</h2>
     <p>Shivam Roadlines books Surat to Pune, 420 km, for Ramesh Kumar Patil and gets <code>LR/2026-27/0001</code>. They tap <em>Send link to customer on WhatsApp</em>. WhatsApp opens on their own phone with this message already typed, and they press send:</p>
-    <pre>Hello Ramesh, your consignment LR/2026-27/0001 from Surat to Pune is booked
+    <pre tabindex="0">Hello Ramesh, your consignment LR/2026-27/0001 from Surat to Pune is booked
 with Shivam Roadlines. Track it here: https://track.example.in/t/uduyb3ykalrd63dbzep33lpc</pre>
     <p>The driver is sent the update link and the reply codes. Over the day, his replies are pasted into the inbox:</p>
-    <pre>08/12/26, 11:00 - Ravi: 1 1 Surat godown          → Picked up · Surat godown
+    <pre tabindex="0">08/12/26, 11:00 - Ravi: 1 1 Surat godown          → Picked up · Surat godown
 08/12/26, 15:40 - Ravi: 1 2 Vapi 240km            → In transit · Vapi, 240 km left
 08/12/26, 21:10 - Ravi: 1 6 Kasara ghat - landslide → On hold · Kasara ghat · "landslide"
 09/12/26, 06:30 - Ravi: 1 2 Igatpuri eta 9/12     → In transit · Igatpuri, expected 9 Dec</pre>
@@ -85,7 +85,7 @@ with Shivam Roadlines. Track it here: https://track.example.in/t/uduyb3ykalrd63d
 
     <h2>Install &amp; run</h2>
     <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
-    <pre>go build -o branded-consignment-tracking-link .
+    <pre tabindex="0">go build -o branded-consignment-tracking-link .
 
 # office only (booking, board, inbox, settings) on this computer
 ./branded-consignment-tracking-link -addr 127.0.0.1:8080

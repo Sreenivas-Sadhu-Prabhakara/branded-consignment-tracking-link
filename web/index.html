@@ -53,7 +53,7 @@
   <section class="card panel" id="panel-board">
     <h2>Every consignment, the ones that need a call first</h2>
     <div class="counts" id="counts"></div>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown board" id="board">
         <thead><tr><th>LR</th><th>Status</th><th>Route</th><th>Consignee</th><th>Expected</th><th>Last update</th><th>Look at</th></tr></thead>
         <tbody></tbody>
@@ -145,7 +145,7 @@
         <p>Add <code>eta 12/12</code>, <code>eta tomorrow</code>, <code>eta +2</code> or <code>240km</code> anywhere. For a hold, <code>place - reason</code>.</p>
       </div>
     </div>
-    <div class="tablewrap"><table class="breakdown" id="reply-results" hidden><thead><tr><th>Line</th><th>Result</th><th>LR</th><th>Message</th></tr></thead><tbody></tbody></table></div>
+    <div tabindex="0" class="tablewrap"><table class="breakdown" id="reply-results" hidden><thead><tr><th>Line</th><th>Result</th><th>LR</th><th>Message</th></tr></thead><tbody></tbody></table></div>
   </section>
 
   <!-- ───────── settings ───────── -->
@@ -175,7 +175,7 @@
     </form>
     <h3 class="sub">LR number series</h3>
     <p class="hint">A consignment note is serially numbered. Cancelled LRs keep their number; a missing number means the data file was edited by hand.</p>
-    <div class="tablewrap"><table class="breakdown" id="series"><thead><tr><th>Series</th><th class="num">Count</th><th>Range</th><th>Missing</th><th>Cancelled</th></tr></thead><tbody></tbody></table></div>
+    <div tabindex="0" class="tablewrap"><table class="breakdown" id="series"><thead><tr><th>Series</th><th class="num">Count</th><th>Range</th><th>Missing</th><th>Cancelled</th></tr></thead><tbody></tbody></table></div>
   </section>
 
 </main>
