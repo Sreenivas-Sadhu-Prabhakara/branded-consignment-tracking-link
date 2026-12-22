@@ -42,8 +42,12 @@ func (b *Book) Normalise() {
 const maxText = 200
 
 var (
-	phonePattern    = regexp.MustCompile(`^\+?[0-9][0-9 ()-]{5,19}$`)
-	eWayBillPattern = regexp.MustCompile(`^[0-9]{12}$`)
+	phonePattern = regexp.MustCompile(`^\+?[0-9][0-9 ()-]{5,19}$`)
+	// An e-way bill number has 12 digits up to 31 December 2026. GSTN advisory
+	// 687 of 4 November 2026 proposes 14 from 1 January 2027. Both pass on any
+	// date: 12-digit bills can still be running after the change.
+	// https://www.caalley.com/gst26/gst_advisory1104.pdf
+	eWayBillPattern = regexp.MustCompile(`^([0-9]{12}|[0-9]{14})$`)
 )
 
 // clean trims every free-text field of the booking and refuses anything that
@@ -116,7 +120,7 @@ func (c *Consignment) clean(m Market) ([]string, error) {
 			warnings = append(warnings, "A GTA consignment note states who is liable to pay tax on the freight — consignor, consignee or the GTA.")
 		}
 		if c.EWayBill != "" && !eWayBillPattern.MatchString(strings.ReplaceAll(c.EWayBill, " ", "")) {
-			warnings = append(warnings, "An e-way bill number is normally 12 digits — check "+c.EWayBill+".")
+			warnings = append(warnings, "An e-way bill number has 12 digits, or 14 from 1 January 2027 — check "+c.EWayBill+".")
 		}
 	}
 	return warnings, nil

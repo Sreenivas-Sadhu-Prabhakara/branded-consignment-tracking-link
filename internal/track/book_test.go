@@ -370,3 +370,24 @@ func TestInkOn(t *testing.T) {
 		}
 	}
 }
+
+func TestEWayBillNumberLengths(t *testing.T) {
+	// Either side of the proposed change on 1 January 2027, 12 and 14 digits
+	// pass; another shape warns but the booking still goes through.
+	for _, now := range []time.Time{at(2026, time.December, 31, 23, 0), at(2027, time.January, 1, 9, 0)} {
+		for no, wantWarning := range map[string]bool{
+			"": false, "331001234567": false, "33100123456789": false, "3310 0123 4567 89": false,
+			"33100123456": true, "3310012345678": true, "331001234567890": true, "33100123456A": true,
+		} {
+			in := sample()
+			in.EWayBill = no
+			c, warnings, err := New().Book(in, now)
+			if err != nil || c.EWayBill != no {
+				t.Errorf("%q on %s: saved %q, %v", no, now, c.EWayBill, err)
+			}
+			if got := strings.Contains(strings.Join(warnings, " "), "e-way bill"); got != wantWarning {
+				t.Errorf("%q on %s: warnings %q", no, now, warnings)
+			}
+		}
+	}
+}

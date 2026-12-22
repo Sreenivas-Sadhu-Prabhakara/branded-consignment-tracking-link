@@ -29,7 +29,7 @@ Small transporters, fleet owners, 3PLs, parcel and part-load operators, and hous
 | Rule or document | Market | What the tool does |
 |---|---|---|
 | GTA consignment note. GST on goods transport agency services is under Notification No. 11/2017-Central Tax (Rate), with reverse charge under No. 13/2017-Central Tax (Rate), both amended since. *Check current rules.* | IN | Serially numbered notes carrying consignor, consignee, vehicle registration number, goods, origin, destination and who is liable to pay tax on the freight. Warns when the vehicle or tax payer is missing. Prints the note. |
-| E-way bill, Rule 138 of the CGST Rules, 2017 | IN | Records the number against the LR and warns if it is not 12 digits. Does not generate or validate e-way bills. |
+| E-way bill, Rule 138 of the CGST Rules, 2017. The number has 12 digits up to 31 December 2026; [GSTN advisory 687 of 4 November 2026](https://www.caalley.com/gst26/gst_advisory1104.pdf) proposes 14 from 1 January 2027. | IN | Records the number against the LR. Accepts 12 or 14 digits on any date, because older bills can still be running, and warns about anything else without blocking the booking. Does not generate or validate e-way bills. |
 | BIR delivery receipt. Under the Ease of Paying Taxes Act (RA 11976) a delivery receipt is a supplementary document to the invoice. *Check current BIR rules.* | PH | Records your BIR-registered DR number as a reference on the waybill. Does not issue receipts. |
 | Digital Personal Data Protection Act, 2023 (IN); Data Privacy Act of 2012, RA 10173 (PH) | both | Data minimisation on the public page, unguessable and replaceable links, and an owner-only local data file. This is good practice, not a compliance claim. |
 
